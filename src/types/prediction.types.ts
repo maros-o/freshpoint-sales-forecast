@@ -13,6 +13,6 @@ export type Forecast = {
 
 export type Prediction = {
   data: SalesWeek[];
-  params: { name: keyof ModelParams; value: number }[];
+  params: { name: string; value: number }[];
   timestamp: string;
 };

@@ -12,9 +12,9 @@ export function forecast(history: SalesWeek[], { horizon, recentWeeks, decay }: 
   const weekIndex = (date: Date) => (date.getTime() - start) / WEEK_MS;
 
   const salesPerFullWeek: Point[] = history
-    .map(({ timestamp, value }) => ({ date: new Date(timestamp), value }))
-    .filter(({ date }) => workingDayShare(date) >= MIN_WORKING_DAY_SHARE)
-    .map(({ date, value }) => ({ x: weekIndex(date), y: value / workingDayShare(date) }));
+    .map(({ timestamp, value }) => ({ date: new Date(timestamp), value, share: workingDayShare(new Date(timestamp)) }))
+    .filter(({ share }) => share >= MIN_WORKING_DAY_SHARE)
+    .map(({ date, value, share }) => ({ x: weekIndex(date), y: value / share }));
 
   if (salesPerFullWeek.length < 2) {
     throw new HttpError(400, "The history needs at least 2 weeks with 3 or more working days.");

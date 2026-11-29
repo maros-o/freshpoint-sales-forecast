@@ -1,11 +1,11 @@
-import type { ModelParams, PredictBody, Prediction } from "../../types/prediction.types.ts";
+import type { PredictBody, Prediction } from "../../types/prediction.types.ts";
 import { defaultParams } from "../../utils/env.ts";
 import { forecast } from "./forecast.ts";
 
 let lastPrediction: Prediction | undefined;
 
 export function createPrediction({ data, params = [] }: PredictBody): Prediction {
-  const modelParams: ModelParams = {
+  const modelParams = {
     ...defaultParams,
     ...Object.fromEntries(params.map(({ name, value }) => [name, value])),
   };
@@ -14,7 +14,7 @@ export function createPrediction({ data, params = [] }: PredictBody): Prediction
 
   lastPrediction = {
     data: [...fitted, ...future],
-    params: (Object.keys(modelParams) as (keyof ModelParams)[]).map((name) => ({ name, value: modelParams[name] })),
+    params: Object.entries(modelParams).map(([name, value]) => ({ name, value })),
     timestamp: new Date().toISOString(),
   };
   return lastPrediction;

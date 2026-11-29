@@ -23,6 +23,7 @@ export const predictBodySchema = z.object({
   data: z
     .array(salesWeekSchema)
     .min(2)
+    .max(1040)
     .refine(
       (weeks) => new Set(weeks.map(({ timestamp }) => Date.parse(timestamp))).size === weeks.length,
       "Each week can be in the data only once.",

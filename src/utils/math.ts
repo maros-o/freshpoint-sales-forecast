@@ -13,6 +13,5 @@ export function fitLine(points: Point[]): (x: number) => number {
   const meanY = average(points.map(({ y }) => y));
   const covariance = sum(points.map(({ x, y }) => (x - meanX) * (y - meanY)));
   const variance = sum(points.map(({ x }) => (x - meanX) ** 2));
-  const slope = variance ? covariance / variance : 0;
-  return (x) => meanY + slope * (x - meanX);
+  return (x) => meanY + (covariance / variance) * (x - meanX);
 }
