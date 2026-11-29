@@ -1,5 +1,4 @@
-import type { Forecast, ModelParams } from "../../types/prediction.types.ts";
-import type { SalesWeek } from "../../types/sales.types.ts";
+import type { ModelParams, SalesWeek } from "../../schemas/prediction.schema.ts";
 import { HttpError } from "../../utils/errors.ts";
 import { average, fitLine, type Point } from "../../utils/math.ts";
 import { addDays, workingDayShare } from "./calendar.ts";
@@ -7,7 +6,7 @@ import { addDays, workingDayShare } from "./calendar.ts";
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const MIN_WORKING_DAY_SHARE = 0.6; // Christmas weeks are too distorted to learn from.
 
-export function forecast(history: SalesWeek[], { horizon, recentWeeks, decay }: ModelParams): Forecast {
+export function forecast(history: SalesWeek[], { horizon, recentWeeks, decay }: ModelParams) {
   const start = Date.parse(history[0].timestamp);
   const weekIndex = (date: Date) => (date.getTime() - start) / WEEK_MS;
 

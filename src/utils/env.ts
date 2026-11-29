@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { modelParamsSchema } from "../schemas/prediction.schema.ts";
-import type { ModelParams } from "../types/prediction.types.ts";
+import { type ModelParams, modelParamsSchema } from "../schemas/prediction.schema.ts";
 
 const { horizon, recentWeeks, decay } = modelParamsSchema.shape;
 

@@ -1,6 +1,12 @@
-import type { PredictBody, Prediction } from "../../types/prediction.types.ts";
+import type { PredictBody, SalesWeek } from "../../schemas/prediction.schema.ts";
 import { defaultParams } from "../../utils/env.ts";
 import { forecast } from "./forecast.ts";
+
+type Prediction = {
+  data: SalesWeek[];
+  params: { name: string; value: number }[];
+  timestamp: string;
+};
 
 let lastPrediction: Prediction | undefined;
 

@@ -36,3 +36,7 @@ export const predictBodySchema = z.object({
     )
     .optional(),
 });
+
+export type SalesWeek = z.infer<typeof salesWeekSchema>;
+export type ModelParams = z.infer<typeof modelParamsSchema>;
+export type PredictBody = z.infer<typeof predictBodySchema>;
