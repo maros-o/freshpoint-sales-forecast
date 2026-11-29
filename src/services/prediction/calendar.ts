@@ -28,7 +28,7 @@ function isHoliday(day: Date): boolean {
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
 // Anonymous Gregorian algorithm (Meeus, Jones, Butcher).
-export function easterSunday(year: number): Date {
+function easterSunday(year: number): Date {
   const a = year % 19;
   const b = Math.floor(year / 100);
   const c = year % 100;

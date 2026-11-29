@@ -1,6 +1,6 @@
 import type { ModelParams, SalesWeek } from "../../schemas/prediction.schema.ts";
 import { HttpError } from "../../utils/errors.ts";
-import { average, fitLine, type Point } from "../../utils/math.ts";
+import { average, fitLine } from "../../utils/math.ts";
 import { addDays, workingDayShare } from "./calendar.ts";
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -10,7 +10,7 @@ export function forecast(history: SalesWeek[], { horizon, recentWeeks, decay }: 
   const start = Date.parse(history[0].timestamp);
   const weekIndex = (date: Date) => (date.getTime() - start) / WEEK_MS;
 
-  const salesPerFullWeek: Point[] = history
+  const salesPerFullWeek = history
     .map(({ timestamp, value }) => ({ date: new Date(timestamp), value, share: workingDayShare(new Date(timestamp)) }))
     .filter(({ share }) => share >= MIN_WORKING_DAY_SHARE)
     .map(({ date, value, share }) => ({ x: weekIndex(date), y: value / share }));
