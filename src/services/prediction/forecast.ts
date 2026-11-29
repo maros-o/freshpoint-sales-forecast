@@ -24,8 +24,10 @@ export function forecast(history: SalesWeek[], { horizon, recentWeeks, decay }: 
   const recentWeeksData = salesPerFullWeek.slice(salesPerFullWeek.length - recentWeeks);
   const recentGap = average(recentWeeksData.map(({ x, y }) => y - trend(x)));
 
-  const estimate = (date: Date, gap = 0) =>
-    salesWeek(date, (trend(weekIndex(date)) + gap) * workingDayShare(date));
+  const estimate = (date: Date, gap = 0): SalesWeek => ({
+    timestamp: date.toISOString(),
+    value: Math.max(0, Math.round((trend(weekIndex(date)) + gap) * workingDayShare(date))),
+  });
 
   const lastWeek = new Date(history[history.length - 1].timestamp);
   const lastLearnedWeek = salesPerFullWeek[salesPerFullWeek.length - 1].x;
@@ -38,8 +40,3 @@ export function forecast(history: SalesWeek[], { horizon, recentWeeks, decay }: 
     }),
   };
 }
-
-const salesWeek = (date: Date, value: number): SalesWeek => ({
-  timestamp: date.toISOString(),
-  value: Math.max(0, Math.round(value)),
-});
