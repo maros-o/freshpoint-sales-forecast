@@ -17,15 +17,18 @@ export function workingDayShare(weekLabel: Date): number {
 
 function isWorkingDay(day: Date): boolean {
   const date = day.toISOString().slice(0, 10);
-  const isWeekend = day.getUTCDay() === 0 || day.getUTCDay() === 6;
+  const weekday = day.getUTCDay();
+  const isWeekend = weekday === 0 || weekday === 6;
   return !isWeekend && !publicHolidays(day.getUTCFullYear()).has(date) && !YEAR_END_SHUTDOWN.has(date.slice(5));
 }
 
 // date-holidays is slow per call, so each year is computed once.
 function publicHolidays(year: number): Set<string> {
-  if (!publicHolidaysByYear.has(year)) {
-    const holidays = czechHolidays.getHolidays(year).filter(({ type }) => type === "public");
-    publicHolidaysByYear.set(year, new Set(holidays.map(({ date }) => date.slice(0, 10))));
+  let holidays = publicHolidaysByYear.get(year);
+  if (!holidays) {
+    const publicOnes = czechHolidays.getHolidays(year).filter(({ type }) => type === "public");
+    holidays = new Set(publicOnes.map(({ date }) => date.slice(0, 10)));
+    publicHolidaysByYear.set(year, holidays);
   }
-  return publicHolidaysByYear.get(year)!;
+  return holidays;
 }

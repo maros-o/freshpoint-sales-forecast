@@ -15,8 +15,7 @@ export function createPrediction({ data, params = [] }: PredictBody): Prediction
     ...defaultParams,
     ...Object.fromEntries(params.map(({ name, value }) => [name, value])),
   };
-  const history = data.toSorted((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
-  const { fitted, future } = forecast(history, modelParams);
+  const { fitted, future } = forecast(data, modelParams);
 
   lastPrediction = {
     data: [...fitted, ...future],
