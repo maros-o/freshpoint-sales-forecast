@@ -772,6 +772,17 @@ evaluate("Prophet / working day", per_working_day(prophet))
 
 Combine both: a straight line per working day for the growth, shifted by the average gap of the last 4 weeks. The gap fades by 10 % with every week ahead, so the far future follows the trend.
 
+How a forecast is made, on sales per working day (see section 5):
+
+1. **Trend.** Fit a straight line through the whole history. It captures the long-term growth and is stable, but slow: 4 unusual weeks barely move a line fitted on 100+ weeks.
+2. **Recent gap.** Take the last 4 weeks and average how far they were above or below the line. Example: the line says 12,000 per full week, the last 4 weeks were 12,600, 12,900, 12,700 and 13,300, so the gap is +800. Sales are currently running above the long-term trend.
+3. **Fading gap.** Add the gap to the line, but smaller with every week ahead (× 0.9 per week): +720 one week ahead, +648 two weeks ahead, about +280 ten weeks ahead. A gap from the trend is usually temporary (a new client, an outage, the lockdown recovery), so it matters most for the next weeks and the far future goes back to the trend.
+4. **Calendar.** Multiply each future week by its share of working days, as in section 5.
+
+Why this works: the trend alone reacts too slowly (it was 10.5 % after the lockdown), and the recent weeks alone are noisy and don't know about growth (moving average: 9.0 %). The combination takes the stable growth from the line and the current level from the recent weeks.
+
+The three numbers (4 recent weeks, 0.9 per week, 10 weeks ahead) are the defaults of the API and can be changed per request as `recentWeeks`, `decay` and `horizon`.
+
 <details>
 <summary>Code</summary>
 
