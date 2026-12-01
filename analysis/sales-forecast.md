@@ -784,77 +784,10 @@ def trend_recent_level(history, horizon, recent_weeks=4, decay=0.9):
     return intercept + slope * (x[-1] + steps) + gap * decay ** steps
 
 
-evaluate("trend + recent level / working day", per_working_day(trend_recent_level))
+evaluate("trend + recent level / working day", per_working_day(trend_recent_level));
 ```
 
 </details>
-
-<table>
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>all</th>
-      <th>after lockdown</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>trend + recent level / working day</th>
-      <td>13.4%</td>
-      <td>8.4%</td>
-    </tr>
-    <tr>
-      <th>linear trend / working day</th>
-      <td>14.0%</td>
-      <td>10.5%</td>
-    </tr>
-    <tr>
-      <th>ARIMA / working day</th>
-      <td>14.0%</td>
-      <td>9.6%</td>
-    </tr>
-    <tr>
-      <th>Prophet / working day</th>
-      <td>14.5%</td>
-      <td>11.2%</td>
-    </tr>
-    <tr>
-      <th>Holt / working day</th>
-      <td>14.6%</td>
-      <td>9.1%</td>
-    </tr>
-    <tr>
-      <th>moving average / working day</th>
-      <td>15.5%</td>
-      <td>9.0%</td>
-    </tr>
-    <tr>
-      <th>naive / working day</th>
-      <td>15.5%</td>
-      <td>9.8%</td>
-    </tr>
-    <tr>
-      <th>linear trend</th>
-      <td>18.9%</td>
-      <td>14.8%</td>
-    </tr>
-    <tr>
-      <th>moving average (4 weeks)</th>
-      <td>22.8%</td>
-      <td>16.3%</td>
-    </tr>
-    <tr>
-      <th>naive (last week)</th>
-      <td>23.1%</td>
-      <td>17.8%</td>
-    </tr>
-    <tr>
-      <th>seasonal naive (last year)</th>
-      <td>60.1%</td>
-      <td>55.2%</td>
-    </tr>
-  </tbody>
-</table>
 
 Same model with weeks running Monday to Sunday, to check the finding from the analysis:
 
@@ -862,82 +795,10 @@ Same model with weeks running Monday to Sunday, to check the finding from the an
 <summary>Code</summary>
 
 ```python
-evaluate("trend + recent level / working day (Mon–Sun)", per_working_day(trend_recent_level, start_offset=0))
+evaluate("trend + recent level / working day (Mon–Sun)", per_working_day(trend_recent_level, start_offset=0));
 ```
 
 </details>
-
-<table>
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>all</th>
-      <th>after lockdown</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>trend + recent level / working day</th>
-      <td>13.4%</td>
-      <td>8.4%</td>
-    </tr>
-    <tr>
-      <th>linear trend / working day</th>
-      <td>14.0%</td>
-      <td>10.5%</td>
-    </tr>
-    <tr>
-      <th>ARIMA / working day</th>
-      <td>14.0%</td>
-      <td>9.6%</td>
-    </tr>
-    <tr>
-      <th>trend + recent level / working day (Mon–Sun)</th>
-      <td>14.2%</td>
-      <td>9.8%</td>
-    </tr>
-    <tr>
-      <th>Prophet / working day</th>
-      <td>14.5%</td>
-      <td>11.2%</td>
-    </tr>
-    <tr>
-      <th>Holt / working day</th>
-      <td>14.6%</td>
-      <td>9.1%</td>
-    </tr>
-    <tr>
-      <th>moving average / working day</th>
-      <td>15.5%</td>
-      <td>9.0%</td>
-    </tr>
-    <tr>
-      <th>naive / working day</th>
-      <td>15.5%</td>
-      <td>9.8%</td>
-    </tr>
-    <tr>
-      <th>linear trend</th>
-      <td>18.9%</td>
-      <td>14.8%</td>
-    </tr>
-    <tr>
-      <th>moving average (4 weeks)</th>
-      <td>22.8%</td>
-      <td>16.3%</td>
-    </tr>
-    <tr>
-      <th>naive (last week)</th>
-      <td>23.1%</td>
-      <td>17.8%</td>
-    </tr>
-    <tr>
-      <th>seasonal naive (last year)</th>
-      <td>60.1%</td>
-      <td>55.2%</td>
-    </tr>
-  </tbody>
-</table>
 
 Same model with the lockdown weeks (9 Mar – 29 Jun 2020) removed from the history it learns from:
 
@@ -952,87 +813,10 @@ def without_lockdown(method):
     return forecast
 
 
-evaluate("trend + recent level / working day (lockdown removed)", without_lockdown(per_working_day(trend_recent_level)))
+evaluate("trend + recent level / working day (lockdown removed)", without_lockdown(per_working_day(trend_recent_level)));
 ```
 
 </details>
-
-<table>
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>all</th>
-      <th>after lockdown</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>trend + recent level / working day</th>
-      <td>13.4%</td>
-      <td>8.4%</td>
-    </tr>
-    <tr>
-      <th>linear trend / working day</th>
-      <td>14.0%</td>
-      <td>10.5%</td>
-    </tr>
-    <tr>
-      <th>ARIMA / working day</th>
-      <td>14.0%</td>
-      <td>9.6%</td>
-    </tr>
-    <tr>
-      <th>trend + recent level / working day (Mon–Sun)</th>
-      <td>14.2%</td>
-      <td>9.8%</td>
-    </tr>
-    <tr>
-      <th>Prophet / working day</th>
-      <td>14.5%</td>
-      <td>11.2%</td>
-    </tr>
-    <tr>
-      <th>Holt / working day</th>
-      <td>14.6%</td>
-      <td>9.1%</td>
-    </tr>
-    <tr>
-      <th>trend + recent level / working day (lockdown removed)</th>
-      <td>14.7%</td>
-      <td>9.2%</td>
-    </tr>
-    <tr>
-      <th>moving average / working day</th>
-      <td>15.5%</td>
-      <td>9.0%</td>
-    </tr>
-    <tr>
-      <th>naive / working day</th>
-      <td>15.5%</td>
-      <td>9.8%</td>
-    </tr>
-    <tr>
-      <th>linear trend</th>
-      <td>18.9%</td>
-      <td>14.8%</td>
-    </tr>
-    <tr>
-      <th>moving average (4 weeks)</th>
-      <td>22.8%</td>
-      <td>16.3%</td>
-    </tr>
-    <tr>
-      <th>naive (last week)</th>
-      <td>23.1%</td>
-      <td>17.8%</td>
-    </tr>
-    <tr>
-      <th>seasonal naive (last year)</th>
-      <td>60.1%</td>
-      <td>55.2%</td>
-    </tr>
-  </tbody>
-</table>
 
 Same model with a more flexible trend, fitted only on the last 26 weeks:
 
@@ -1041,92 +825,10 @@ Same model with a more flexible trend, fitted only on the last 26 weeks:
 
 ```python
 evaluate("trend + recent level / working day (last 26 weeks)",
-         per_working_day(lambda history, horizon: trend_recent_level(history.iloc[-26:], horizon)))
+         per_working_day(lambda history, horizon: trend_recent_level(history.iloc[-26:], horizon)));
 ```
 
 </details>
-
-<table>
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>all</th>
-      <th>after lockdown</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>trend + recent level / working day</th>
-      <td>13.4%</td>
-      <td>8.4%</td>
-    </tr>
-    <tr>
-      <th>linear trend / working day</th>
-      <td>14.0%</td>
-      <td>10.5%</td>
-    </tr>
-    <tr>
-      <th>ARIMA / working day</th>
-      <td>14.0%</td>
-      <td>9.6%</td>
-    </tr>
-    <tr>
-      <th>trend + recent level / working day (Mon–Sun)</th>
-      <td>14.2%</td>
-      <td>9.8%</td>
-    </tr>
-    <tr>
-      <th>Prophet / working day</th>
-      <td>14.5%</td>
-      <td>11.2%</td>
-    </tr>
-    <tr>
-      <th>Holt / working day</th>
-      <td>14.6%</td>
-      <td>9.1%</td>
-    </tr>
-    <tr>
-      <th>trend + recent level / working day (lockdown removed)</th>
-      <td>14.7%</td>
-      <td>9.2%</td>
-    </tr>
-    <tr>
-      <th>moving average / working day</th>
-      <td>15.5%</td>
-      <td>9.0%</td>
-    </tr>
-    <tr>
-      <th>naive / working day</th>
-      <td>15.5%</td>
-      <td>9.8%</td>
-    </tr>
-    <tr>
-      <th>trend + recent level / working day (last 26 weeks)</th>
-      <td>16.1%</td>
-      <td>11.2%</td>
-    </tr>
-    <tr>
-      <th>linear trend</th>
-      <td>18.9%</td>
-      <td>14.8%</td>
-    </tr>
-    <tr>
-      <th>moving average (4 weeks)</th>
-      <td>22.8%</td>
-      <td>16.3%</td>
-    </tr>
-    <tr>
-      <th>naive (last week)</th>
-      <td>23.1%</td>
-      <td>17.8%</td>
-    </tr>
-    <tr>
-      <th>seasonal naive (last year)</th>
-      <td>60.1%</td>
-      <td>55.2%</td>
-    </tr>
-  </tbody>
-</table>
 
 <details>
 <summary>Code</summary>
@@ -1157,7 +859,7 @@ plt.show()
 
 ![](images/figure-07.png)
 
-**Finding:** Trend + recent level per working day is the best on all data and after the lockdown. Weeks running Tuesday to Monday give a clearly better forecast than Monday to Sunday, which confirms the analysis. Removing the lockdown weeks from the history makes the forecast worse (14.7 % / 9.2 %): forecasts made during and right after the lockdown then don't know that sales are down. The data is real, so it stays in. A more flexible trend (last 26 weeks only) is worse too: on 2.7 years of data, the long-term line is the most reliable part.
+**Finding:** Trend + recent level per working day is the best on all data and after the lockdown. Weeks running Tuesday to Monday give a clearly better forecast than Monday to Sunday (14.2 % / 9.8 %), which confirms the analysis. Removing the lockdown weeks from the history makes the forecast worse (14.7 % / 9.2 %): forecasts made during and right after the lockdown then don't know that sales are down. The data is real, so it stays in. A more flexible trend (last 26 weeks only) is worse too (16.1 % / 11.2 %): on 2.7 years of data, the long-term line is the most reliable part.
 
 ### Error over time
 
