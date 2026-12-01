@@ -2,7 +2,7 @@
 
 Forecasts FreshPoint's weekly sales 10 weeks ahead, behind a REST API.
 
-How the model was chosen, with charts: [analysis/sales-forecast.md](analysis/sales-forecast.md).
+How the model was chosen: [analysis/sales-forecast.md](analysis/sales-forecast.md).
 
 ## Model
 
