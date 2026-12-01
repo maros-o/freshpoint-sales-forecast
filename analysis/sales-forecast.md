@@ -316,7 +316,18 @@ COVID: forecasts made just before and during the lockdown are wrong for every me
 
 **Metric: WAPE** = sum of absolute errors / sum of actual sales, i.e. "wrong by X % of the sold volume".
 
-Why not MAPE (average % error per week): in a Christmas week with 76 sold pieces, a miss of a few thousand pieces is thousands of percent, and that one week outweighs everything else. WAPE weighs errors by volume, so a miss of 1,000 pieces counts the same in any week, which also makes sense for the business.
+Example:
+
+| week | actual | forecast | absolute error |
+| --- | ---: | ---: | ---: |
+| 1 | 10,000 | 9,000 | 1,000 |
+| 2 | 12,000 | 13,000 | 1,000 |
+| 3 (Christmas) | 100 | 1,100 | 1,000 |
+| **total** | **22,100** | | **3,000** |
+
+WAPE = 3,000 / 22,100 = **13.6 %**.
+
+Why not MAPE (average % error per week): in a Christmas week with 76 sold pieces, a miss of a few thousand pieces is thousands of percent, and that one week outweighs everything else. WAPE weighs errors by volume, so a miss of 1,000 pieces counts the same in any week, which also makes sense for the business. In the example above, MAPE would be (10 % + 8.3 % + 1,000 %) / 3 ≈ **339 %**, driven almost entirely by the Christmas week.
 
 <details>
 <summary>Code</summary>
